@@ -21,6 +21,8 @@ $selectedFund = in_array($requestedFund, $donationFunds, true)
 include('resources/header.php');
 $donationError = $_SESSION["donation_error"] ?? "";
 unset($_SESSION["donation_error"]);
+$donationSuccess = $_SESSION["donation_success"] ?? "";
+unset($_SESSION["donation_success"]);
 
 if (empty($_SESSION["donation_csrf_token"])) {
     $_SESSION["donation_csrf_token"] = bin2hex(random_bytes(32));
@@ -91,6 +93,11 @@ if (empty($_SESSION["donation_csrf_token"])) {
               <?= htmlspecialchars($donationError, ENT_QUOTES, 'UTF-8') ?>
             </div>
           <?php endif; ?>
+          <?php if ($donationSuccess !== ""): ?>
+            <div class="alert alert-success" role="alert">
+              <?= htmlspecialchars($donationSuccess, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+          <?php endif; ?>
 
           <form id="reliefDonationForm" action="donation_payment" method="POST">
             <input
@@ -98,81 +105,44 @@ if (empty($_SESSION["donation_csrf_token"])) {
               name="csrf_token"
               value="<?= htmlspecialchars($_SESSION["donation_csrf_token"], ENT_QUOTES, 'UTF-8') ?>" />
 
-            <!-- VOLUNTEER ID / PHONE -->
+            <!-- AMOUNT -->
             <div class="mb-3">
-              <label class="form-label">
-                Volunteer ID / Phone *
-              </label>
-              <div class="input-group">
+              <label class="form-label">Donation Amount *</label>
+
+              <div class="amount-input">
+                <span>Rs. </span>
+
                 <input
-                  type="text"
+                  type="number"
                   class="form-control"
-                  name="user_id"
-                  id="userId"
-                  placeholder="Enter Volunteer ID or mobile number"
+                  name="amount"
+                  id="donationAmount"
+                  min="1"
+                  step="0.01"
+                  placeholder="Enter donation amount"
                   required />
-
-                <button
-                  type="button"
-                  class="btn btn-outline-success"
-                  id="fetchUserBtn">
-                  Fetch Details
-                </button>
               </div>
-              <small id="userFetchStatus" class="text-secondary"></small>
             </div>
 
-            <!-- NAME -->
+            <!-- DONATION FOR -->
             <div class="mb-3">
-              <label class="form-label">Name *</label>
+              <label class="form-label">Donation For *</label>
 
-              <input
-                type="text"
-                class="form-control"
-                name="name"
-                id="donorName"
-                placeholder="Fetch account details first"
-                readonly
-                required />
-            </div>
+              <select
+                class="form-select"
+                name="donation_for"
+                id="donationFor"
+                required>
+                <option value="">Select Donation Fund</option>
 
-            <!-- PHONE -->
-            <div class="mb-3">
-              <label class="form-label">Phone *</label>
-
-              <input
-                type="tel"
-                class="form-control"
-                name="phone"
-                id="donorPhone"
-                readonly
-                required />
-            </div>
-
-            <!-- EMAIL -->
-            <div class="mb-3">
-              <label class="form-label">Email *</label>
-
-              <input
-                type="email"
-                class="form-control"
-                name="email"
-                id="donorEmail"
-                readonly
-                required />
-            </div>
-
-            <!-- ADDRESS -->
-            <div class="mb-3">
-              <label class="form-label">
-                Address <span class="text-secondary">(Optional)</span>
-              </label>
-
-              <textarea
-                class="form-control"
-                name="address"
-                id="donorAddress"
-                rows="3"></textarea>
+                <?php foreach ($donationFunds as $fund): ?>
+                  <option
+                    value="<?= htmlspecialchars($fund, ENT_QUOTES, 'UTF-8') ?>"
+                    <?= $selectedFund === $fund ? "selected" : "" ?>>
+                    <?= htmlspecialchars($fund, ENT_QUOTES, 'UTF-8') ?>
+                  </option>
+                <?php endforeach; ?>
+              </select>
             </div>
 
             <!-- DONOR TYPE -->
@@ -188,6 +158,61 @@ if (empty($_SESSION["donation_csrf_token"])) {
                 <option value="Individual">Individual</option>
                 <option value="Organization">Organization</option>
               </select>
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+              <label class="form-label">Phone *</label>
+              <div class="input-group">
+                <input
+                  type="tel"
+                  class="form-control"
+                  name="phone"
+                  id="donorPhone"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="Enter your 10-digit mobile number"
+                  pattern="[6-9][0-9]{9}"
+                  required />
+              </div>
+              <small id="userFetchStatus" class="text-secondary"></small>
+            </div>
+
+            <!-- NAME -->
+            <div class="mb-3">
+              <label class="form-label">Name *</label>
+              <input
+                type="text"
+                class="form-control"
+                name="name"
+                id="donorName"
+                autocomplete="name"
+                placeholder="Enter your full name"
+                required />
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+              <label class="form-label">Email *</label>
+              <input
+                type="email"
+                class="form-control"
+                name="email"
+                id="donorEmail"
+                autocomplete="email"
+                placeholder="Enter your email address"
+                required />
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="mb-3" id="donorAddressField" style="display: none;">
+              <label class="form-label">Address *</label>
+              <textarea
+                class="form-control"
+                name="address"
+                id="donorAddress"
+                rows="3"
+                autocomplete="street-address"></textarea>
             </div>
 
             <!-- ORGANIZATION DETAILS -->
@@ -213,55 +238,6 @@ if (empty($_SESSION["donation_csrf_token"])) {
                   rows="3"></textarea>
               </div>
 
-            </div>
-
-            <!-- AMOUNT -->
-            <div class="mb-3">
-              <label class="form-label">Donation Amount *</label>
-
-              <div class="amount-input">
-                <span>Rs. </span>
-
-                <input
-                  type="number"
-                  class="form-control"
-                  name="amount"
-                  id="donationAmount"
-                  min="1"
-                  step="0.01"
-                  placeholder="Enter donation amount"
-                  required />
-              </div>
-            </div>
-
-
-            <!-- DONATION FOR -->
-            <div class="mb-3">
-              <label class="form-label">Donation For *</label>
-
-              <select
-                class="form-select"
-                name="donation_for"
-                id="donationFor"
-                required>
-                <option value="">Select Donation Fund</option>
-
-                <?php foreach ($donationFunds as $fund): ?>
-
-                  <option
-                    value="<?= htmlspecialchars($fund, ENT_QUOTES, 'UTF-8') ?>"
-                    <?= $selectedFund === $fund ? "selected" : "" ?>>
-                    <?= htmlspecialchars($fund, ENT_QUOTES, 'UTF-8') ?>
-
-                    <?php if ($fund === "Regular Donation Fund"): ?>
-                      - নিয়মিত অনুদান তহবিল
-                    <?php endif; ?>
-
-                  </option>
-
-                <?php endforeach; ?>
-
-              </select>
             </div>
 
             <!-- SUBMIT -->
@@ -292,19 +268,18 @@ if (empty($_SESSION["donation_csrf_token"])) {
           const organizationName = document.getElementById("organizationName");
           const organizationAddress = document.getElementById("organizationAddress");
 
-          const userId = document.getElementById("userId");
-          const fetchUserBtn = document.getElementById("fetchUserBtn");
           const userFetchStatus = document.getElementById("userFetchStatus");
 
           const donorName = document.getElementById("donorName");
           const donorPhone = document.getElementById("donorPhone");
           const donorEmail = document.getElementById("donorEmail");
           const donorAddress = document.getElementById("donorAddress");
+          const donorAddressField = document.getElementById("donorAddressField");
 
           const donationForm = document.getElementById("reliefDonationForm");
           const donateSubmitBtn = document.getElementById("donateSubmitBtn");
 
-          let accountVerified = false;
+          let phoneChecked = false;
 
           // ORGANIZATION FIELDS
           function toggleOrganizationFields() {
@@ -326,137 +301,89 @@ if (empty($_SESSION["donation_csrf_token"])) {
           toggleOrganizationFields();
 
 
-          // RESET FETCHED DETAILS
-          function resetAccountDetails() {
-
-            accountVerified = false;
+          function resetPhoneCheck() {
+            phoneChecked = false;
             donateSubmitBtn.disabled = true;
-
+            donorName.readOnly = false;
+            donorEmail.readOnly = false;
             donorName.value = "";
-            donorPhone.value = "";
             donorEmail.value = "";
             donorAddress.value = "";
+            donorAddressField.style.display = "none";
+            donorAddress.required = false;
           }
 
-          userId.addEventListener("input", function() {
-
-            resetAccountDetails();
-
+          donorPhone.addEventListener("input", function() {
+            resetPhoneCheck();
             userFetchStatus.textContent = "";
             userFetchStatus.className = "text-secondary";
-          });
-
-
-          // FETCH VOLUNTEER DETAILS
-          fetchUserBtn.addEventListener("click", fetchUserDetails);
-
-          userId.addEventListener("keydown", function(event) {
-
-            if (event.key === "Enter") {
-              event.preventDefault();
-              fetchUserDetails();
+            if (/^[6-9][0-9]{9}$/.test(donorPhone.value.trim())) {
+              checkDonorPhone();
             }
           });
-
-
-          async function fetchUserDetails() {
-
-            const searchValue = userId.value.trim();
-
-            if (!searchValue) {
-
-              userFetchStatus.textContent =
-                "Please enter your Volunteer ID or mobile number.";
-
+          async function checkDonorPhone() {
+            const phone = donorPhone.value.trim();
+            if (!/^[6-9][0-9]{9}$/.test(phone)) {
+              userFetchStatus.textContent = "Enter a valid 10-digit Indian mobile number.";
               userFetchStatus.className = "text-danger";
-
-              return;
+              return false;
             }
 
-            resetAccountDetails();
-
-            fetchUserBtn.disabled = true;
-            fetchUserBtn.textContent = "Loading...";
-
-            userFetchStatus.textContent = "";
+            userFetchStatus.textContent = "Checking whether this phone is registered...";
             userFetchStatus.className = "text-secondary";
 
             try {
-
               const response = await fetch(
-                "fetch_user_details?user_id=" +
-                encodeURIComponent(searchValue)
+                "fetch_user_details?user_id=" + encodeURIComponent(phone)
               );
-
               const data = await response.json();
-
-              if (!response.ok || !data.success) {
-
-                userFetchStatus.textContent = "Account not found.";
-                userFetchStatus.className = "text-danger";
-
-                const joinNow = confirm(
-                  "Account not found!\n\n" +
-                  "Would you like to join Sundarban Ummah Welfare Foundation?\n\n" +
-                  "Click OK to Join Now or Cancel to stay here."
-                );
-
-                if (joinNow) {
-                  window.location.href = "get-involved";
-                }
-
-                return;
+              if (!response.ok || typeof data.registered !== "boolean") {
+                throw new Error("Unable to check this phone number.");
               }
 
-              donorName.value = data.name || "";
-              donorPhone.value = data.phone || "";
-              donorEmail.value = data.email || "";
-              donorAddress.value = data.address || "";
-
-              accountVerified = true;
-              donateSubmitBtn.disabled = false;
-
-              userFetchStatus.textContent =
-                "Account verified! You can now proceed with your donation.";
-
+              const registeredDonor = data.registered;
+              phoneChecked = true;
+              donorAddressField.style.display = registeredDonor ? "none" : "block";
+              donorAddress.required = !registeredDonor;
+              if (registeredDonor) {
+                donorAddress.value = "";
+                donorName.value = typeof data.name === "string" ? data.name : "";
+                donorEmail.value = typeof data.email === "string" ? data.email : "";
+                donorName.readOnly = true;
+                donorEmail.readOnly = true;
+                userFetchStatus.textContent =
+                  "Registered phone number. Your name and email were filled from your account.";
+              } else {
+                userFetchStatus.textContent =
+                  "New phone number. Enter your name, email, and address to create an account.";
+              }
               userFetchStatus.className = "text-success";
-
+              donateSubmitBtn.disabled = false;
+              return true;
             } catch (error) {
-
               userFetchStatus.textContent =
-                "Unable to fetch account details. Please try again.";
-
+                "Unable to check this phone number. Please try again.";
               userFetchStatus.className = "text-danger";
-
-            } finally {
-
-              fetchUserBtn.disabled = false;
-              fetchUserBtn.textContent = "Fetch Details";
+              return false;
             }
           }
 
-
-          // FORM SUBMISSION CHECK
-          donationForm.addEventListener("submit", function(event) {
-
-            if (!accountVerified) {
-
+          donationForm.addEventListener("submit", async function(event) {
+            if (!phoneChecked) {
               event.preventDefault();
-
-              alert("Please fetch and verify your Volunteer account first.");
-
+              const checked = await checkDonorPhone();
+              if (checked) {
+                donationForm.requestSubmit();
+              }
               return;
             }
 
             if (donorType.value === "Organization") {
-
               if (
                 !organizationName.value.trim() ||
                 !organizationAddress.value.trim()
               ) {
-
                 event.preventDefault();
-
                 alert("Please enter your organization details.");
               }
             }

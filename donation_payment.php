@@ -44,12 +44,15 @@ if (
     $failDonation("Your session expired. Please try submitting your donation again.");
 }
 
-$userId = trim($_POST["user_id"] ?? "");
+$phone = trim($_POST["phone"] ?? "");
+$donorName = trim($_POST["name"] ?? "");
+$donorEmail = trim($_POST["email"] ?? "");
+$donorAddress = trim($_POST["address"] ?? "");
 $donorType = trim($_POST["donor_type"] ?? "");
 $amountInput = trim((string) ($_POST["amount"] ?? ""));
 
 if (
-    $userId === "" ||
+    !preg_match('/^[6-9][0-9]{9}$/', $phone) ||
     !in_array($donorType, ["Individual", "Organization"], true) ||
     !preg_match('/^\d+(?:\.\d{1,2})?$/', $amountInput) ||
     !in_array($donationFor, $donationFunds, true)
@@ -62,46 +65,87 @@ if ($amount < 1) {
     $failDonation("The minimum online donation amount is Rs. 1.");
 }
 
+$organizationName = null;
+$organizationAddress = null;
+if ($donorType === "Organization") {
+    $organizationName = trim($_POST["organization_name"] ?? "");
+    $organizationAddress = trim($_POST["organization_address"] ?? "");
+    if ($organizationName === "" || $organizationAddress === "") {
+        $failDonation("Organization name and address are required.");
+    }
+}
+
+$newAccountPassword = null;
 try {
     $stmt = $conn->prepare("
-        SELECT volunteer_id, name, mobile, email, address
+        SELECT volunteer_id, name, email, address
         FROM volunteer_applications
-        WHERE volunteer_id = ? OR mobile = ?
+        WHERE mobile = ?
         LIMIT 1
     ");
-    $stmt->execute([$userId, $userId]);
+    $stmt->execute([$phone]);
     $volunteer = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($volunteer) {
+        $donorName = trim((string) $volunteer["name"]);
+        $donorEmail = trim((string) $volunteer["email"]);
+    }
+
+    if (strlen($donorName) < 3 || !filter_var($donorEmail, FILTER_VALIDATE_EMAIL)) {
+        $failDonation("Please provide a valid name and email address.");
+    }
 
     if (!$volunteer) {
-        $failDonation("A valid volunteer account is required to donate.");
-    }
-
-    if (
-        trim((string) $volunteer["mobile"]) === "" ||
-        !filter_var($volunteer["email"], FILTER_VALIDATE_EMAIL)
-    ) {
-        $failDonation("Your volunteer account needs a valid phone number and email to use online payment.");
-    }
-
-    $customerPhone = preg_replace('/\D+/', "", (string) $volunteer["mobile"]);
-    if (strlen($customerPhone) === 12 && substr($customerPhone, 0, 2) === "91") {
-        $customerPhone = substr($customerPhone, 2);
-    } elseif (strlen($customerPhone) === 11 && substr($customerPhone, 0, 1) === "0") {
-        $customerPhone = substr($customerPhone, 1);
-    }
-
-    if (!preg_match('/^[6-9]\d{9}$/', $customerPhone)) {
-        $failDonation("Your volunteer account needs a valid 10-digit Indian phone number for online payment.");
-    }
-
-    $organizationName = null;
-    $organizationAddress = null;
-    if ($donorType === "Organization") {
-        $organizationName = trim($_POST["organization_name"] ?? "");
-        $organizationAddress = trim($_POST["organization_address"] ?? "");
-        if ($organizationName === "" || $organizationAddress === "") {
-            $failDonation("Organization name and address are required.");
+        if ($donorAddress === "") {
+            $failDonation("Address is required to create a donor account.");
         }
+
+        $emailCheck = $conn->prepare("
+            SELECT id
+            FROM volunteer_applications
+            WHERE email = ?
+            LIMIT 1
+        ");
+        $emailCheck->execute([$donorEmail]);
+        if ($emailCheck->fetch(PDO::FETCH_ASSOC)) {
+            $failDonation("This email is already registered. Please use the phone number on that account.");
+        }
+
+        do {
+            $volunteerId = "SUWF" . date("Y") . random_int(100000, 999999);
+            $checkId = $conn->prepare("
+                SELECT id
+                FROM volunteer_applications
+                WHERE volunteer_id = ?
+                LIMIT 1
+            ");
+            $checkId->execute([$volunteerId]);
+        } while ($checkId->fetch(PDO::FETCH_ASSOC));
+
+        $newAccountPassword = substr($phone, -6);
+        $register = $conn->prepare("
+            INSERT INTO volunteer_applications
+                (volunteer_id, name, mobile, email, address, reason, password)
+            VALUES
+                (?, ?, ?, ?, ?, ?, ?)
+        ");
+        $register->execute([
+            $volunteerId,
+            $donorName,
+            $phone,
+            $donorEmail,
+            $donorAddress,
+            "Registered through online donation",
+            $newAccountPassword,
+        ]);
+        $volunteer = [
+            "volunteer_id" => $volunteerId,
+            "address" => $donorAddress,
+        ];
+
+        $_SESSION["donation_success"] =
+            "Account created successfully. Your temporary password is " .
+            $newAccountPassword .
+            ". Please save it and complete your donation.";
     }
 
     $config = cashfreeConfiguration();
@@ -115,9 +159,9 @@ try {
         "order_currency" => "INR",
         "customer_details" => [
             "customer_id" => $customerId,
-            "customer_name" => substr((string) $volunteer["name"], 0, 100),
-            "customer_email" => $volunteer["email"],
-            "customer_phone" => $customerPhone,
+            "customer_name" => substr($donorName, 0, 100),
+            "customer_email" => $donorEmail,
+            "customer_phone" => $phone,
         ],
         "order_meta" => [
             "return_url" => $config["site_url"] . "/donation_cashfree_return?order_id={order_id}",
@@ -151,10 +195,10 @@ try {
     ");
     $insert->execute([
         $volunteer["volunteer_id"],
-        $volunteer["name"],
-        $volunteer["mobile"],
-        $volunteer["email"],
-        $volunteer["address"],
+        $donorName,
+        $phone,
+        $donorEmail,
+        $volunteer["address"] ?: $donorAddress,
         $donorType,
         $organizationName,
         $organizationAddress,
@@ -163,6 +207,12 @@ try {
         $orderId,
     ]);
 
+    if ($newAccountPassword !== null) {
+        $donationId = $conn->lastInsertId();
+        $_SESSION["donation_account_passwords"][$donationId] = $newAccountPassword;
+    }
+
+    unset($_SESSION["donation_success"]);
     $encodedSessionId = json_encode($paymentSessionId, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
     $encodedMode = json_encode($config["environment"], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
 } catch (Throwable $exception) {
@@ -187,6 +237,13 @@ try {
                     Donation of <strong>Rs. <?= htmlspecialchars($formattedAmount, ENT_QUOTES, "UTF-8") ?></strong>
                     for <?= htmlspecialchars($donationFor, ENT_QUOTES, "UTF-8") ?>.
                 </p>
+                <?php if ($newAccountPassword !== null): ?>
+                    <div class="alert alert-success text-start" role="alert">
+                        Your donor account was created successfully. Your temporary password is
+                        <strong><?= htmlspecialchars($newAccountPassword, ENT_QUOTES, "UTF-8") ?></strong>.
+                        Save it, then complete your donation below.
+                    </div>
+                <?php endif; ?>
                 <p id="checkoutStatus" class="text-secondary">Connecting to Cashfree checkout…</p>
                 <button type="button" class="btn btn-success w-100" id="payNowButton">
                     Pay securely with Cashfree

@@ -8,6 +8,14 @@ if (!isset($_SESSION["donation_success_id"])) {
 $donationId = $_SESSION["donation_success_id"];
 
 unset($_SESSION["donation_success_id"]);
+$accountPassword = null;
+if (isset($_SESSION["donation_account_passwords"][$donationId])) {
+    $accountPassword = $_SESSION["donation_account_passwords"][$donationId];
+    unset($_SESSION["donation_account_passwords"][$donationId]);
+    if (empty($_SESSION["donation_account_passwords"])) {
+        unset($_SESSION["donation_account_passwords"]);
+    }
+}
 
 ?>
 
@@ -56,6 +64,14 @@ unset($_SESSION["donation_success_id"]);
             <p class="text-success">
                 Payment Status: Confirmed
             </p>
+
+            <?php if ($accountPassword !== null): ?>
+                <div class="alert alert-success mt-4" role="alert">
+                    Your donor account was created. Your temporary password is
+                    <strong><?= htmlspecialchars($accountPassword, ENT_QUOTES, "UTF-8") ?></strong>.
+                    Save it for future sign-ins.
+                </div>
+            <?php endif; ?>
 
             <a href="index" class="btn btn-success mt-3">
                 Back to Home
