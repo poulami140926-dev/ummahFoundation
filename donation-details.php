@@ -1081,45 +1081,7 @@ HTML
     <div class="row g-5 align-items-center">
 
 
-      <!-- ABOUT RELIEF -->
-      <div class="row mt-5">
-        <div class="col-lg-12">
-          <span class="section-kicker">About This Initiative</span>
-
-          <h2 class="section-title mt-2 mb-4">
-            Helping People in Times of Crisis
-          </h2>
-
-          <p class="relief-description">
-            The Sundarbans region is one of the most disaster-prone areas of
-            Bangladesh. Every year, communities living in and around the
-            world's largest mangrove forest face the threat of cyclones, tidal
-            surges, river erosion, floods and heavy rainfall. Many families
-            depend on fishing, farming and forest resources for their
-            livelihoods, making them especially vulnerable when natural
-            disasters strike.
-          </p>
-
-          <p class="relief-description">
-            During cyclones and severe weather conditions, homes can be
-            damaged, livelihoods disrupted and families displaced. Salinity
-            intrusion and rising water levels also create long-term challenges
-            for access to safe drinking water, agriculture and daily life.
-            Through timely emergency assistance, food distribution, shelter
-            support and rehabilitation initiatives, we aim to stand beside
-            vulnerable communities of the Sundarbans and help them recover
-            with dignity.
-          </p>
-
-          <p class="relief-description">
-            Ummah Foundation aims to stand beside people affected by disasters
-            through emergency assistance, humanitarian relief and
-            rehabilitation initiatives. Our goal is to help affected families
-            recover, rebuild their lives and regain hope for a better future.
-          </p>
-        </div>
-      </div>
-
+  
       <!-- EXPENSE CATEGORIES -->
       <div class="mt-5">
         <div class="text-center mb-4">
