@@ -1,22 +1,22 @@
 <?php
 $donationFunds = [
-    "Masjid Complex & Islamic Center Fund",
-    "Education Fund",
-    "Emergency Relief Fund",
-    "Zakat Fund",
-    "Sadaqah Jariyah Fund",
-    "General Fund",
-    "Iftar Fund",
-    "Self-Reliance Fund",
-    "Medical & Healthcare Fund",
-    "Qurbani for All"
+  "Masjid Complex & Islamic Center Fund",
+  "Education Fund",
+  "Emergency Relief Fund",
+  "Zakat Fund",
+  "Sadaqah Jariyah Fund",
+  "General Fund",
+  "Iftar Fund",
+  "Self-Reliance Fund",
+  "Medical & Healthcare Fund",
+  "Qurbani for All"
 ];
 
 $requestedFund = trim($_GET["donation_for"] ?? "");
 
 $selectedFund = in_array($requestedFund, $donationFunds, true)
-    ? $requestedFund
-    : "Emergency Relief Fund";
+  ? $requestedFund
+  : "Emergency Relief Fund";
 
 include('resources/header.php');
 $donationError = $_SESSION["donation_error"] ?? "";
@@ -25,7 +25,7 @@ $donationSuccess = $_SESSION["donation_success"] ?? "";
 unset($_SESSION["donation_success"]);
 
 if (empty($_SESSION["donation_csrf_token"])) {
-    $_SESSION["donation_csrf_token"] = bin2hex(random_bytes(32));
+  $_SESSION["donation_csrf_token"] = bin2hex(random_bytes(32));
 }
 ?>
 <!-- PAGE BANNER -->
@@ -36,7 +36,7 @@ if (empty($_SESSION["donation_csrf_token"])) {
       Our Humanitarian Initiatives
     </span>
 
-	  <h1><?= htmlspecialchars($selectedFund, ENT_QUOTES, 'UTF-8') ?></h1>
+    <h1><?= htmlspecialchars($selectedFund, ENT_QUOTES, 'UTF-8') ?></h1>
 
     <p>
       Standing beside vulnerable families during floods, cyclones, fires and
@@ -427,238 +427,626 @@ if (empty($_SESSION["donation_csrf_token"])) {
 
 $fundDescriptions = [
 
-    "Masjid Complex & Islamic Center Fund" => <<<'HTML'
+  "Masjid Complex & Islamic Center Fund" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">🕌 মসজিদ কমপ্লেক্স ও ইসলামিক সেন্টার</span>
-        <h2 class="section-title mt-2">আসুন, গড়ে তুলি আল্লাহর ঘর</h2>
-        <p class="lead">সওয়াব অর্জনের উত্তম মাধ্যম।</p>
+    <span class="section-kicker">🕌 MOSQUE COMPLEX & ISLAMIC CENTRE</span>
 
-        <p>মসজিদ শুধু নামাজ আদায়ের স্থান নয়; এটি ঈমান, ইবাদত, শিক্ষা, ঐক্য ও মানবতার এক পবিত্র কেন্দ্র। একটি মসজিদ নির্মাণ মানে এমন একটি পবিত্র স্থান গড়ে তোলা, যেখানে প্রতিদিন আল্লাহর নাম উচ্চারিত হবে, কুরআন তিলাওয়াত হবে, শিশুরা দ্বীনি শিক্ষা অর্জন করবে এবং মুসলিম উম্মাহ একত্রিত হয়ে ইবাদত করবে।</p>
+    <h2 class="section-title mt-2">
+        Let Us Build the House of Allah – A Noble Way to Earn Rewards.
+    </h2>
 
-        <blockquote>যে ব্যক্তি আল্লাহর সন্তুষ্টির উদ্দেশ্যে একটি মসজিদ নির্মাণ করে, আল্লাহ তার জন্য জান্নাতে একটি ঘর নির্মাণ করেন। <small>— সহিহ বুখারি ও সহিহ মুসলিম</small></blockquote>
+    <p class="lead">
+        A noble way to earn rewards.
+    </p>
 
-        <p>আপনার সামান্য দান, হতে পারে অসংখ্য নেকির মাধ্যম।</p>
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের উদ্যোগে আমরা একটি সুন্দর মসজিদ কমপ্লেক্স ও ইসলামিক সেন্টার গড়ে তোলার স্বপ্ন দেখছি।</p>
+    <p>
+        A mosque is not merely a place for offering prayers; it is a sacred
+        centre of faith, worship, education, unity and humanity.
+    </p>
 
-        <h5>আমাদের লক্ষ্য:</h5>
-        <ul>
-            <li>পবিত্র মসজিদ নির্মাণ ও উন্নয়ন।</li>
-            <li>অজুখানা ও প্রয়োজনীয় সুযোগ-সুবিধা তৈরি।</li>
-            <li>মক্তব, মাদ্রাসা ও কুরআন শিক্ষার ব্যবস্থা।</li>
-            <li>ইসলামিক লাইব্রেরি ও দ্বীনি শিক্ষার পরিবেশ গড়ে তোলা।</li>
-            <li>ইসলামের সঠিক জ্ঞান ও নৈতিক শিক্ষা ছড়িয়ে দেওয়া।</li>
-        </ul>
+    <p>
+        Building a mosque means creating a blessed place where the name of Allah
+        will be remembered every day, the Holy Quran will be recited, children
+        will receive Islamic education, and the Muslim community will come
+        together in worship.
+    </p>
 
-        <p>হয়তো আপনার সামান্য অনুদানেই মসজিদের একটি ইট বসবে, কোনো শিশু কুরআন শিখবে, কোনো মুসল্লি সিজদায় লুটিয়ে পড়বে।</p>
-        <p>আপনার দান থেমে গেলেও, আপনার দানের মাধ্যমে যদি ভালো কাজ চলতে থাকে, ইনশাআল্লাহ তার সওয়াব আপনি পেতে থাকবেন।</p>
-        <p><strong>আসুন, আমরা সবাই মিলে আল্লাহর ঘর নির্মাণ ও দ্বীনি শিক্ষার প্রসারে সহযোগিতা করি।</strong></p>
-    </div>
+    <blockquote>
+        “Whoever builds a mosque for the sake of Allah, Allah will build for him
+        a house in Paradise.”
+        <small>— Sahih al-Bukhari and Sahih Muslim</small>
+    </blockquote>
+
+    <p>
+        Your small contribution can become a source of countless blessings.
+    </p>
+
+    <p>
+        Under the initiative of Sundarban Ummah Welfare Foundation, we dream
+        of establishing a beautiful Mosque Complex and Islamic Centre.
+    </p>
+
+    <h5>Our Objectives</h5>
+
+    <ul>
+        <li>Construction and development of a mosque.</li>
+        <li>Establishment of an ablution area (Wudu Khana) and essential facilities.</li>
+        <li>Arrangements for Maktab, Madrasa and Quranic education.</li>
+        <li>Establishment of an Islamic library and a suitable environment for religious learning.</li>
+        <li>Spreading authentic Islamic knowledge and moral education.</li>
+    </ul>
+
+    <p>
+        Perhaps your small donation will help place a brick in the mosque,
+        enable a child to learn the Holy Quran, or provide a worshipper with
+        a place to bow down in Sujood.
+    </p>
+
+    <p>
+        Even after your donation has been made, if the good work continues
+        through your contribution, may Allah continue to reward you for it.
+    </p>
+
+    <p>
+        <strong>
+            Let us join hands to build the House of Allah and support the
+            spread of Islamic education.
+        </strong>
+    </p>
+
+    <p>
+        May Allah accept our contributions. Ameen.
+    </p>
+</div>
 HTML,
 
-    "Education Fund" => <<<'HTML'
+  "Education Fund" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">📚 শিক্ষা বিষয়ক কার্যক্রম</span>
-        <h2 class="section-title mt-2">আসুন, শিক্ষার আলো ছড়িয়ে দিই</h2>
-        <p class="lead">গড়ে তুলি সুন্দর ভবিষ্যৎ।</p>
+    <span class="section-kicker">📚 Education Fund</span>
 
-        <p>শিক্ষা প্রতিটি শিশুর মৌলিক অধিকার। কিন্তু আজও অনেক অসহায় ও দরিদ্র শিশু অর্থের অভাবে পড়াশোনা করতে পারে না। আমরা চাই, কোনো শিশু যেন শুধু অভাবের কারণে শিক্ষার আলো থেকে বঞ্চিত না হয়।</p>
+    <h2 class="section-title mt-2">
+        Let Us Spread the Light of Education and Build a Brighter Future.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের উদ্যোগে অসহায় ও মেধাবী শিক্ষার্থীদের বই, খাতা, কলম, স্কুলের পোশাক, শিক্ষা উপকরণ, বৃত্তি এবং দ্বীনি ও সাধারণ শিক্ষার প্রসারে সহযোগিতা করা আমাদের লক্ষ্য।</p>
+    <p class="lead">
+        Let us build a brighter future.
+    </p>
 
-        <h5>❤️ আপনার দান, একটি শিশুর স্বপ্নের নতুন ঠিকানা।</h5>
-        <p>একটি শিশুকে শিক্ষিত করা মানে শুধু একটি জীবন বদলে দেওয়া নয়, বরং একটি সুন্দর সমাজ ও ভবিষ্যৎ গড়ে তোলা।</p>
+    <p>
+        Education is a fundamental right of every child. Yet even today, many
+        underprivileged and talented children are unable to continue their
+        studies due to financial difficulties.
+    </p>
 
-        <blockquote>
-            যে হাতে আজ কলম তুলে দেবেন, সেই হাত একদিন ভবিষ্যৎ গড়বে।<br>
-            যে শিশুর চোখে আজ স্বপ্ন জাগাবেন, সেই শিশু একদিন সমাজকে আলোকিত করবে।
-        </blockquote>
+    <p>
+        We want to ensure that no child is deprived of the light of education
+        simply because of poverty.
+    </p>
 
-        <p>আসুন, একটি শিশুর শিক্ষার দায়িত্ব নিতে এগিয়ে আসি। আপনার সামান্য অনুদানও হতে পারে একটি শিশুর স্বপ্ন পূরণের প্রথম ধাপ।</p>
-        <p><strong>আল্লাহ আমাদের সকলের দান কবুল করুন। আমিন।</strong></p>
-    </div>
+    <p>
+        Through Sundarban Ummah Welfare Foundation, our aim is to support
+        underprivileged and meritorious students by providing:
+    </p>
+
+    <ul>
+        <li>Books, notebooks and pens.</li>
+        <li>School uniforms and educational materials.</li>
+        <li>Scholarships and financial assistance.</li>
+        <li>Support for both Islamic and general education.</li>
+    </ul>
+
+    <h5>
+        ❤️ Your Donation Can Give a Child a New Direction in Life.
+    </h5>
+
+    <p>
+        Educating a child does not just transform one life; it helps build
+        a better society and a brighter future.
+    </p>
+
+    <blockquote>
+        <strong>A Beautiful Message</strong>
+
+        <p>
+            The hand that holds a pen today<br>
+            Will one day help shape the future.
+        </p>
+
+        <p>
+            The child whose eyes are filled with dreams today<br>
+            May one day become a source of light for society.
+        </p>
+    </blockquote>
+
+    <p>
+        Let us come forward to take responsibility for a child's education.
+        Even your smallest contribution can become the first step towards
+        fulfilling a child's dream.
+    </p>
+
+    <p>
+        <strong>
+            May Allah accept all our donations. Ameen.
+        </strong>
+    </p>
+</div>
 HTML,
 
-    "Emergency Relief Fund" => <<<'HTML'
+  "Emergency Relief Fund" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">🆘 জরুরি দুর্যোগ সহায়তা তহবিল</span>
-        <h2 class="section-title mt-2">বিপদের দিনে মানুষের পাশে দাঁড়াই</h2>
-        <p class="lead">মানবতার হাত বাড়াই।</p>
+    <span class="section-kicker">🆘 EMERGENCY DISASTER RELIEF FUND</span>
 
-        <p>বন্যা, ঘূর্ণিঝড়, অগ্নিকাণ্ড, প্রাকৃতিক দুর্যোগ কিংবা যেকোনো জরুরি বিপদে অসহায় মানুষের পাশে দাঁড়ানোই আমাদের লক্ষ্য।</p>
+    <h2 class="section-title mt-2">
+        Stand with People in Times of Crisis. Extend a Helping Hand of Humanity.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের উদ্যোগে ক্ষতিগ্রস্ত ও বিপদগ্রস্ত মানুষের জন্য খাদ্য, বিশুদ্ধ পানি, পোশাক, ওষুধ এবং জরুরি প্রয়োজনীয় সামগ্রী পৌঁছে দিতে আমরা কাজ করতে চাই।</p>
+    <p class="lead">
+        Stand together for humanity.
+    </p>
 
-        <h5>❤️ আপনার সামান্য দান, কারও বিপদের দিনে হতে পারে বেঁচে থাকার আশার আলো।</h5>
+    <p>
+        Our mission is to stand beside helpless and affected people during
+        floods, cyclones, fires, natural disasters and other emergency situations.
+    </p>
 
-        <p>আজ আপনি কারও পাশে দাঁড়ান, আগামীকাল আপনার বিপদে হয়তো কেউ পাশে দাঁড়াবে।</p>
+    <p>
+        Through Sundarban Ummah Welfare Foundation, we aim to deliver essential
+        relief materials to affected and distressed people, including:
+    </p>
 
-        <p><strong>আসুন, মানবতার কল্যাণে একসঙ্গে এগিয়ে আসি।</strong> অসহায় মানুষের মুখে হাসি ফোটাতে আপনার সহযোগিতা আমাদের একান্ত কাম্য।</p>
+    <ul>
+        <li>Food and essential groceries.</li>
+        <li>Safe and clean drinking water.</li>
+        <li>Clothing and blankets.</li>
+        <li>Medicines and basic medical supplies.</li>
+        <li>Other essential emergency relief materials.</li>
+    </ul>
 
-        <p>আল্লাহ আমাদের সকলের দান কবুল করুন। আমিন।</p>
-    </div>
+    <h5>
+        ❤️ Your Small Donation Can Become a Ray of Hope for Someone
+        Struggling to Survive During a Difficult Time.
+    </h5>
+
+    <p>
+        Stand beside someone today; tomorrow, someone may stand beside you
+        in your time of need.
+    </p>
+
+    <p>
+        <strong>
+            Let us come together for the welfare of humanity and help bring
+            smiles to the faces of those who are suffering.
+        </strong>
+    </p>
+
+    <p>
+        May Allah accept all our donations. Ameen.
+    </p>
+</div>
 HTML,
 
-    "Sadaqah Jariyah Fund" => <<<'HTML'
-    <div class="fund-content-card">
-        <span class="section-kicker">🤲 সদকায়ে জারিয়া</span>
-        <h2 class="section-title mt-2">এমন দান করুন, যার সওয়াব মৃত্যুর পরেও অব্যাহত থাকে</h2>
+  "Sadaqah Jariyah Fund" => <<<'HTML'
+   <div class="fund-content-card">
+    <span class="section-kicker">🤲 SADAQAH JARIYAH (ONGOING CHARITY)</span>
 
-        <p>মানুষের জীবন ক্ষণস্থায়ী, কিন্তু কিছু নেক আমলের সওয়াব মৃত্যুর পরেও চলতে থাকে। সদকায়ে জারিয়া হলো এমন এক মহৎ দান, যার উপকার মানুষের কাছে পৌঁছাতে থাকলে আল্লাহর ইচ্ছায় দাতার জন্যও সওয়াব অব্যাহত থাকে।</p>
+    <h2 class="section-title mt-2">
+        Give a Charity Whose Rewards May Continue Even After Your Death.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের মাধ্যমে বিশুদ্ধ পানির ব্যবস্থা, দ্বীনি ও সাধারণ শিক্ষা, কুরআন শিক্ষা, জনকল্যাণমূলক কাজ এবং মানুষের দীর্ঘস্থায়ী উপকার হয় এমন কাজে আপনার দান ব্যয় করা হবে।</p>
+    <p>
+        Human life is temporary, but the rewards of certain good deeds may
+        continue even after a person passes away.
+    </p>
 
-        <h5>❤️ আজকের আপনার দান, আগামী দিনের স্থায়ী নেকির মাধ্যম।</h5>
+    <p>
+        Sadaqah Jariyah is a noble form of charity through which the benefits
+        continue to reach people. By the will of Allah, the donor may continue
+        to receive rewards as long as people benefit from that contribution.
+    </p>
 
-        <p>এক ফোঁটা পানি কারও তৃষ্ণা মেটাতে পারে, একটি বই কারও জীবন আলোকিত করতে পারে, একটি ভালো উদ্যোগ অসংখ্য মানুষের উপকার করতে পারে।</p>
+    <p>
+        Through Sundarban Ummah Welfare Foundation, your donations may support:
+    </p>
 
-        <p>আসুন, এমন কিছু করে যাই—যার উপকার চলতে থাকবে, আর আল্লাহর কাছে সওয়াবের আশা বেঁচে থাকবে।</p>
+    <ul>
+        <li>Arrangements for safe and clean drinking water.</li>
+        <li>Islamic and general education.</li>
+        <li>Quranic education.</li>
+        <li>Community welfare activities.</li>
+        <li>Sustainable projects that provide long-term benefits to people.</li>
+    </ul>
 
-        <p><strong>আল্লাহ আমাদের দানকে কবুল করুন এবং সদকায়ে জারিয়ার অংশীদার হওয়ার তৌফিক দান করুন। আমিন।</strong></p>
-    </div>
+    <h5>
+        ❤️ Your Donation Today Can Become a Source of Lasting Rewards Tomorrow.
+    </h5>
+
+    <p>
+        A drop of water can quench someone's thirst, a book can enlighten
+        someone's life, and one good initiative can benefit countless people.
+    </p>
+
+    <p>
+        Let us do something meaningful whose benefits continue to reach others
+        and for which we hope to receive rewards from Allah.
+    </p>
+
+    <p>
+        <strong>
+            May Allah accept our contributions and grant us the opportunity
+            to become part of Sadaqah Jariyah.
+        </strong>
+    </p>
+
+    <p>Ameen.</p>
+</div>
 HTML,
 
-    "General Fund" => <<<'HTML'
-    <div class="fund-content-card">
-        <span class="section-kicker">❤️ জেনারেল তহবিল</span>
-        <h2 class="section-title mt-2">মানুষের কল্যাণে আপনার দান</h2>
-        <p class="lead">অসহায়ের মুখে হাসি।</p>
+  "General Fund" => <<<'HTML'
+  <div class="fund-content-card">
+    <span class="section-kicker">❤️ GENERAL FUND</span>
 
-        <p>সমাজে এমন অনেক অসহায় মানুষ রয়েছেন, যাঁরা প্রতিদিন দুমুঠো খাবার, বিশুদ্ধ পানি, চিকিৎসা ও সামান্য সহযোগিতার আশায় দিন কাটান।</p>
+    <h2 class="section-title mt-2">
+        Your Donation for Humanity Can Bring Smiles to the Faces of the Needy.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের জেনারেল তহবিলের মাধ্যমে দরিদ্র পরিবার, অসহায় বিধবা, এতিম শিশু, বৃদ্ধ-বৃদ্ধা এবং অভাবী মানুষের পাশে দাঁড়ানো আমাদের লক্ষ্য।</p>
+    <p class="lead">
+        Bringing smiles to the faces of the helpless.
+    </p>
 
-        <p>আপনার অনুদান দিয়ে খাদ্যসামগ্রী, বিশুদ্ধ পানীয় জল, চিকিৎসা সহায়তা, শীতবস্ত্র এবং অসহায় পরিবারের প্রয়োজনীয় সহযোগিতা করা হবে।</p>
+    <p>
+        There are many helpless people in our society who struggle every day
+        for basic necessities such as food, clean drinking water, medical
+        treatment and financial assistance.
+    </p>
 
-        <h5>🤲 আপনার সামান্য দান, কারও জীবনে হতে পারে অনেক বড় আশীর্বাদ।</h5>
+    <p>
+        Through the General Fund of Sundarban Ummah Welfare Foundation,
+        our aim is to support:
+    </p>
 
-        <p>কেউ হয়তো একবেলা খাবারের অপেক্ষায়, কেউ চিকিৎসার অভাবে কষ্টে, আবার কেউ একটু সহযোগিতার আশায় তাকিয়ে আছেন।</p>
+    <ul>
+        <li>Poor and needy families.</li>
+        <li>Helpless widows.</li>
+        <li>Orphaned children.</li>
+        <li>Elderly men and women.</li>
+        <li>Financially distressed individuals.</li>
+    </ul>
 
-        <p>আপনার দান হোক কারও মুখের হাসি, কারও বেঁচে থাকার সাহস এবং মানবতার কল্যাণের মাধ্যম।</p>
+    <p>
+        Your contributions will be utilised to provide:
+    </p>
 
-        <p><strong>আসুন, অসহায় মানুষের পাশে দাঁড়াই। মানুষের সেবায় এগিয়ে আসি।</strong></p>
-        <p>আল্লাহ আমাদের সকলের দান কবুল করুন। আমিন।</p>
-    </div>
+    <ul>
+        <li>Food and essential groceries.</li>
+        <li>Safe drinking water.</li>
+        <li>Medical assistance.</li>
+        <li>Winter clothing and blankets.</li>
+        <li>Essential support for needy families.</li>
+    </ul>
+
+    <h5>
+        🤲 Your Small Donation Can Become a Great Blessing in Someone's Life.
+    </h5>
+
+    <p>
+        Someone may be waiting for a meal, someone may be suffering due to
+        a lack of medical treatment, while another may be hoping for a little
+        financial support.
+    </p>
+
+    <p>
+        Let your donation become a smile on someone's face, a source of
+        courage to survive, and a means of serving humanity.
+    </p>
+
+    <p>
+        <strong>
+            Let us stand beside the needy and move forward in the service
+            of humanity.
+        </strong>
+    </p>
+
+    <p>
+        May Allah accept all our donations. Ameen.
+    </p>
+</div>
 HTML,
 
-    "Iftar Fund" => <<<'HTML'
-    <div class="fund-content-card">
-        <span class="section-kicker">🌙 রমজান ইফতার তহবিল</span>
-        <h2 class="section-title mt-2">আপনার দেওয়া ইফতার, কারও রোজা ভাঙার আনন্দ</h2>
+  "Iftar Fund" => <<<'HTML'
+  <div class="fund-content-card">
+    <span class="section-kicker">🌙 RAMADAN IFTAR FUND</span>
 
-        <p>পবিত্র মাহে রমজান রহমত, বরকত ও ক্ষমার মাস। এই মাসে অসহায়, দরিদ্র ও অভাবী রোজাদার মানুষের মুখে ইফতারের হাসি ফোটানো এক মহৎ ইবাদত।</p>
+    <h2 class="section-title mt-2">
+        Your Gift of Iftar Can Bring Joy to Someone Breaking Their Fast.
+    </h2>
 
-        <blockquote>
-            যে ব্যক্তি কোনো রোজাদারকে ইফতার করায়, সে রোজাদারের সমপরিমাণ সওয়াব পাবে; তবে রোজাদারের সওয়াব থেকে কিছুই কমানো হবে না।
-            <small>— জামে তিরমিজি, হাদিস: ৮০৭</small>
-        </blockquote>
+    <p>
+        The holy month of Ramadan is a month of mercy, blessings and forgiveness.
+        Providing Iftar to poor, needy and underprivileged fasting people is a
+        noble act of worship.
+    </p>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের মাধ্যমে অসহায় রোজাদারদের ইফতার ও প্রয়োজনীয় খাদ্যসামগ্রী পৌঁছে দিতে আমরা আপনাদের সহযোগিতা কামনা করি।</p>
+    <blockquote>
+        “Whoever provides food for a fasting person to break their fast will
+        receive a reward like that of the fasting person, without reducing
+        the reward of the fasting person in any way.”
+        <small>— Jami' at-Tirmidhi, Hadith 807</small>
+    </blockquote>
 
-        <p>আপনার সামান্য অনুদানেও একজন রোজাদারের ইফতারের ব্যবস্থা হতে পারে।</p>
+    <p>
+        Through Sundarban Ummah Welfare Foundation, we seek your support to
+        provide Iftar meals and essential food supplies to underprivileged
+        fasting people.
+    </p>
 
-        <p><strong>আসুন, এই পবিত্র রমজানে দানের হাত বাড়িয়ে দিই।</strong> ক্ষুধার্ত মানুষের মুখে হাসি ফোটাই এবং আল্লাহর সন্তুষ্টি অর্জনের চেষ্টা করি।</p>
+    <p>
+        Even your smallest donation can help arrange Iftar for someone
+        who is fasting.
+    </p>
 
-        <p>আল্লাহ আমাদের রোজা, ইবাদত ও দান-সদকা কবুল করুন। আমিন।</p>
-    </div>
+    <p>
+        <strong>
+            Let us extend our helping hands during this blessed month of Ramadan,
+            bring smiles to hungry people and strive to earn the pleasure of Allah.
+        </strong>
+    </p>
+
+    <p>
+        May Allah accept our fasting, worship and charity. Ameen.
+    </p>
+</div>
 HTML,
 
-    "Self-Reliance Fund" => <<<'HTML'
+  "Self-Reliance Fund" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">🌱 স্বনির্ভরতা তহবিল</span>
-        <h2 class="section-title mt-2">সাহায্য নয় শুধু, মানুষকে স্বাবলম্বী করে তোলাই আমাদের লক্ষ্য</h2>
+    <span class="section-kicker">🌱 SELF-RELIANCE FUND</span>
 
-        <p>সমাজের অনেক অসহায় মানুষ কাজ করার ইচ্ছা ও সামর্থ্য থাকা সত্ত্বেও অর্থের অভাবে নিজের পায়ে দাঁড়াতে পারেন না।</p>
+    <h2 class="section-title mt-2">
+        Our Goal Is Not Just to Provide Assistance, but to Empower People to Become Self-Reliant.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের লক্ষ্য হলো দরিদ্র ও অসহায় পরিবারকে সেলাই মেশিন, হাঁস-মুরগি পালন, ক্ষুদ্র ব্যবসার উপকরণ এবং কর্মসংস্থানের সুযোগ দিয়ে স্বনির্ভর করে তোলা।</p>
+    <p>
+        Many underprivileged people in our society have the willingness and ability
+        to work, but lack the financial resources to become self-dependent.
+    </p>
 
-        <p>একদিনের সাহায্য কাউকে বাঁচাতে পারে, আর স্বনির্ভরতা তাকে সারা জীবন এগিয়ে চলার শক্তি দিতে পারে।</p>
+    <p>
+        The aim of Sundarban Ummah Welfare Foundation is to empower poor and
+        disadvantaged families by providing opportunities such as:
+    </p>
 
-        <h5>❤️ আপনার সামান্য অনুদান হতে পারে একটি পরিবারের নতুন আয়ের পথ।</h5>
+    <ul>
+        <li>Sewing machines for income generation.</li>
+        <li>Support for poultry and livestock farming.</li>
+        <li>Equipment and resources for small businesses.</li>
+        <li>Assistance in creating employment opportunities.</li>
+    </ul>
 
-        <p>এটি হতে পারে একজন মানুষের আত্মসম্মান এবং একটি সুন্দর ভবিষ্যতের সূচনা।</p>
+    <p>
+        One day's assistance may help someone survive, but self-reliance can give
+        them the strength to move forward throughout their lives.
+    </p>
 
-        <p><strong>আসুন, অসহায় মানুষকে নিজের পায়ে দাঁড়ানোর সুযোগ করে দিই।</strong></p>
-        <p>আল্লাহ আমাদের সকলের দান কবুল করুন। আমিন।</p>
-    </div>
+    <h5>
+        ❤️ Your Small Donation Can Become a New Source of Income for a Family.
+    </h5>
+
+    <p>
+        It can restore someone's self-respect and create the foundation
+        for a better future.
+    </p>
+
+    <p>
+        <strong>
+            Let us empower underprivileged people to stand on their own feet
+            and build a self-reliant society.
+        </strong>
+    </p>
+
+    <p>May Allah accept all our contributions. Ameen.</p>
+</div>
 HTML,
 
-    "Medical & Healthcare Fund" => <<<'HTML'
+  "Medical & Healthcare Fund" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">🏥 চিকিৎসা ও স্বাস্থ্যসেবা তহবিল</span>
-        <h2 class="section-title mt-2">অসুস্থ মানুষের পাশে দাঁড়ান</h2>
-        <p class="lead">মানবতার সেবায় এগিয়ে আসুন।</p>
+    <span class="section-kicker">🏥 MEDICAL & HEALTHCARE FUND</span>
 
-        <p>পৃথিবীতে অনেক অসহায় মানুষ অর্থের অভাবে প্রয়োজনীয় চিকিৎসা করাতে পারেন না। কেউ ওষুধ কিনতে পারেন না, কেউ অপারেশনের খরচ জোগাড় করতে পারেন না, আবার কেউ চিকিৎসার অভাবে নীরবে কষ্ট সহ্য করেন।</p>
+    <h2 class="section-title mt-2">
+        Stand Beside the Sick. Come Forward to Serve Humanity.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের লক্ষ্য হলো দরিদ্র ও অসহায় মানুষের চিকিৎসা সহায়তা, বিনামূল্যে ওষুধ বিতরণ, স্বাস্থ্য পরীক্ষা শিবির এবং জরুরি চিকিৎসাসেবায় সহযোগিতা করা।</p>
+    <p class="lead">
+        Many underprivileged people are unable to receive proper medical treatment
+        due to financial difficulties.
+    </p>
 
-        <blockquote>
-            যে ব্যক্তি কোনো মুমিনের দুনিয়ার একটি কষ্ট দূর করে, আল্লাহ কিয়ামতের দিনের তার একটি কষ্ট দূর করবেন।
-            <small>— সহিহ মুসলিম, হাদিস: ২৬৯৯</small>
-        </blockquote>
+    <p>
+        Some cannot afford medicines, some struggle to arrange money for surgery,
+        while others silently suffer because they cannot afford essential healthcare.
+    </p>
 
-        <h5>❤️ আপনার দান, কারও সুস্থ জীবনে ফিরে আসার আশার আলো।</h5>
+    <p>
+        The aim of Sundarban Ummah Welfare Foundation is to support disadvantaged
+        people through:
+    </p>
 
-        <p>হয়তো আপনার সামান্য অনুদানে কোনো অসহায় রোগীর ওষুধ কেনা হবে, কোনো শিশুর চিকিৎসা হবে, কিংবা কোনো দরিদ্র মানুষ নতুন করে বাঁচার আশা খুঁজে পাবেন।</p>
+    <ul>
+        <li>Financial assistance for medical treatment.</li>
+        <li>Free distribution of essential medicines.</li>
+        <li>Free health check-up camps.</li>
+        <li>Support for emergency medical care.</li>
+    </ul>
 
-        <p><strong>আসুন, অসুস্থ মানুষের পাশে দাঁড়াই। মানুষের কষ্ট কমাই এবং আল্লাহর সন্তুষ্টি অর্জনের চেষ্টা করি।</strong></p>
-        <p>আল্লাহ সকল অসুস্থ মানুষকে শিফা দান করুন এবং আমাদের দান-সদকা কবুল করুন। আমিন।</p>
-    </div>
+    <h5>Islamic Inspiration</h5>
+
+    <p>The Prophet Muhammad (ﷺ) said:</p>
+
+    <blockquote>
+        “Whoever relieves a believer of a hardship in this world, Allah will
+        relieve him of a hardship on the Day of Resurrection.”
+        <small>— Sahih Muslim, Hadith 2699</small>
+    </blockquote>
+
+    <h5>
+        ❤️ Your Donation Can Become a Ray of Hope for Someone's Recovery.
+    </h5>
+
+    <p>
+        Perhaps your small contribution will help purchase medicines for a needy
+        patient, provide treatment for a child or give a poor person renewed hope
+        for a healthier life.
+    </p>
+
+    <p>
+        <strong>
+            Let us stand beside those who are sick, reduce human suffering and
+            strive to earn the pleasure of Allah.
+        </strong>
+    </p>
+
+    <p>
+        May Allah grant healing to all those who are ill and accept our donations
+        and charitable deeds.
+    </p>
+
+    <p>Ameen.</p>
+</div>
 HTML,
 
-    "Qurbani for All" => <<<'HTML'
+  "Qurbani for All" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">🐐 কুরবানি ফর অল</span>
-        <h2 class="section-title mt-2">আপনার কুরবানি, অসহায় পরিবারের মুখে ঈদের হাসি</h2>
+    <span class="section-kicker">🐐 QURBANI FOR ALL</span>
 
-        <p>পবিত্র ঈদুল আজহা ত্যাগ, ভালোবাসা ও আল্লাহর সন্তুষ্টি অর্জনের এক মহান শিক্ষা। কিন্তু সমাজের অনেক দরিদ্র পরিবার অর্থের অভাবে ঈদের দিনেও কুরবানির গোশত থেকে বঞ্চিত থাকেন।</p>
+    <h2 class="section-title mt-2">
+        Your Qurbani Can Bring Smiles to the Faces of Needy Families on Eid.
+    </h2>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের লক্ষ্য হলো আপনাদের সহযোগিতায় কুরবানি সম্পন্ন করে অসহায়, দরিদ্র, এতিম ও অভাবী পরিবারের মাঝে কুরবানির গোশত পৌঁছে দেওয়া।</p>
+    <p>
+        The holy occasion of Eid-ul-Adha teaches us the values of sacrifice,
+        love and devotion to Allah. However, many poor and underprivileged
+        families are unable to enjoy Qurbani meat even on the day of Eid
+        due to financial difficulties.
+    </p>
 
-        <blockquote>
-            তোমরা নিজেরা তা থেকে খাও এবং অভাবী ও দরিদ্রদের খাওয়াও।
-            <small>— সূরা আল-হাজ্জ, আয়াত ২৮</small>
-        </blockquote>
+    <p>
+        Through Sundarban Ummah Welfare Foundation, our aim is to organise
+        Qurbani with your support and distribute the Qurbani meat among:
+    </p>
 
-        <blockquote>
-            তোমরা নিজেরা খাও, অন্যকে খাওয়াও এবং সংরক্ষণ করো।
-            <small>— সহিহ বুখারি, হাদিস: ৫৫৬৯</small>
-        </blockquote>
+    <ul>
+        <li>Poor and needy families.</li>
+        <li>Orphaned children.</li>
+        <li>Underprivileged individuals.</li>
+        <li>Families who cannot afford Qurbani.</li>
+    </ul>
 
-        <h5>❤️ আপনার সহযোগিতা, একটি পরিবারের ঈদের আনন্দ।</h5>
+    <h5>Guidance from the Holy Quran</h5>
 
-        <p>হয়তো আপনার সহযোগিতায় কোনো দরিদ্র পরিবারের শিশুর মুখে হাসি ফুটবে, কোনো অসহায় মা-বাবার ঘরে ঈদের আনন্দ পৌঁছে যাবে।</p>
+    <p>Allah Almighty says:</p>
 
-        <p><strong>আসুন, কুরবানির আনন্দ সবার মাঝে ছড়িয়ে দিই।</strong> ধনী-গরিব নির্বিশেষে সবাইকে ঈদের আনন্দের অংশীদার করি।</p>
-        <p>আল্লাহ আমাদের কুরবানি, ত্যাগ ও দান-সদকা কবুল করুন। আমিন।</p>
-    </div>
+    <blockquote>
+        “So eat from it and feed the needy and the poor.”
+        <small>— Surah Al-Hajj, Verse 28</small>
+    </blockquote>
+
+    <h5>Guidance from the Prophet Muhammad (ﷺ)</h5>
+
+    <blockquote>
+        “Eat, feed others and store some.”
+        <small>— Sahih al-Bukhari, Hadith 5569</small>
+    </blockquote>
+
+    <h5>❤️ Your Contribution Can Bring the Joy of Eid to a Needy Family.</h5>
+
+    <p>
+        Perhaps your support will bring smiles to the faces of children
+        from a poor family and spread the happiness of Eid in the homes
+        of helpless parents.
+    </p>
+
+    <p>
+        <strong>
+            Let us share the joy of Qurbani and make everyone, regardless
+            of their financial condition, a part of the Eid celebration.
+        </strong>
+    </p>
+
+    <p>
+        May Allah accept our Qurbani, sacrifices and charitable deeds. Ameen.
+    </p>
+</div>
 HTML,
 
-    "Zakat Fund" => <<<'HTML'
+  "Zakat Fund" => <<<'HTML'
     <div class="fund-content-card">
-        <span class="section-kicker">🤲 যাকাত তহবিল</span>
-        <h2 class="section-title mt-2">আপনার যাকাত, অসহায় মানুষের জীবনে স্বস্তির আলো</h2>
+    <span class="section-kicker">🤲 ZAKAT FUND</span>
 
-        <p>যাকাত ইসলামের অন্যতম গুরুত্বপূর্ণ স্তম্ভ এবং সামর্থ্যবান মুসলমানের ওপর ফরজ ইবাদত। সমাজের অসহায়, দরিদ্র ও অভাবী মানুষের অধিকার তাদের কাছে পৌঁছে দেওয়াই যাকাতের অন্যতম উদ্দেশ্য।</p>
+    <h2 class="section-title mt-2">
+        Your Zakat Can Bring Relief and Hope into the Lives of the Needy.
+    </h2>
 
-        <blockquote>
-            তোমরা নামাজ প্রতিষ্ঠা করো এবং যাকাত প্রদান করো।
-            <small>— সূরা আল-বাকারা, আয়াত ৪৩</small>
-        </blockquote>
+    <p>
+        Zakat is one of the five pillars of Islam and an obligatory act of worship
+        for eligible Muslims who possess the required financial means.
+    </p>
 
-        <h5>❤️ আপনার যাকাত, কারও জীবনে নতুন আশার সূচনা।</h5>
+    <p>
+        One of the important purposes of Zakat is to ensure that the rights
+        of the poor, needy and deserving people are fulfilled.
+    </p>
 
-        <p>সুন্দরবন উম্মাহ ওয়েলফেয়ার ফাউন্ডেশনের মাধ্যমে আপনাদের প্রদত্ত যাকাত অত্যন্ত বিশ্বস্ততা, দায়িত্বশীলতা ও স্বচ্ছতার সঙ্গে পরিচালনা করা হবে।</p>
+    <h5>Guidance from the Holy Quran</h5>
 
-        <p>আমরা অঙ্গীকারবদ্ধ যে, যাকাতের অর্থ শরিয়তের বিধান ও নির্ধারিত নীতিমালা অনুযায়ী প্রকৃত যোগ্য হকদারদের কাছে পৌঁছে দেওয়ার ব্যবস্থা করব। যাকাতের অর্থের হিসাব সম্পূর্ণ আলাদা রাখা হবে এবং তা সাধারণ অনুদান বা অন্য কোনো খাতে ব্যবহার করা হবে না।</p>
+    <p>Allah Almighty says:</p>
 
-        <p>আপনার যাকাত হতে পারে কোনো অসহায় পরিবারের খাদ্যের ব্যবস্থা, কোনো দরিদ্র মানুষের চিকিৎসার সহায়তা কিংবা অভাবী মানুষের জীবনে স্বস্তির কারণ।</p>
+    <blockquote>
+        “Establish prayer and give Zakat.”
+        <small>— Surah Al-Baqarah, Verse 43</small>
+    </blockquote>
 
-        <p><strong>মনে রাখবেন, যাকাত শুধু দান নয়; এটি গরিবের হক এবং আল্লাহর নির্দেশিত ফরজ ইবাদত।</strong></p>
+    <h5>❤️ Your Zakat Can Become the Beginning of New Hope in Someone's Life.</h5>
 
-        <p>আসুন, সঠিকভাবে যাকাত আদায় করি এবং প্রকৃত হকদারের কাছে পৌঁছে দিই।</p>
-        <p>আল্লাহ আমাদের যাকাত ও সকল নেক আমল কবুল করুন। আমিন।</p>
-    </div>
+    <p>
+        Through Sundarban Ummah Welfare Foundation, we are committed to managing
+        your Zakat contributions with honesty, responsibility and transparency.
+    </p>
+
+    <p>
+        We undertake to ensure that Zakat funds are distributed to genuinely
+        eligible recipients in accordance with Islamic Shariah principles
+        and prescribed guidelines.
+    </p>
+
+    <p><strong>We further commit that:</strong></p>
+
+    <ul>
+        <li>Zakat funds will be maintained separately.</li>
+        <li>Zakat money will not be used for general donations or other purposes.</li>
+        <li>Distribution will be made only to eligible Zakat beneficiaries.</li>
+        <li>Proper records and accounts of Zakat funds will be maintained.</li>
+    </ul>
+
+    <p>
+        Your Zakat can help provide food for a needy family, medical assistance
+        for a poor patient or much-needed relief to someone facing financial hardship.
+    </p>
+
+    <p>
+        <strong>
+            Remember: Zakat is not merely a donation; it is the right of the poor
+            and an obligatory act of worship commanded by Allah.
+        </strong>
+    </p>
+
+    <p>
+        Let us fulfil our Zakat obligations correctly and ensure that it reaches
+        those who are truly entitled to receive it.
+    </p>
+
+    <p>
+        May Allah accept our Zakat and all our righteous deeds. Ameen.
+    </p>
+</div>
 HTML
 
 ];
@@ -666,11 +1054,11 @@ HTML
 ?>
 
 <?php if (isset($fundDescriptions[$selectedFund])): ?>
-<section class="fund-description-section py-5">
+  <section class="fund-description-section py-5">
     <div class="container">
-        <?= $fundDescriptions[$selectedFund] ?>
+      <?= $fundDescriptions[$selectedFund] ?>
     </div>
-</section>
+  </section>
 <?php endif; ?>
 
 
@@ -678,114 +1066,114 @@ HTML
 <section class="py-5">
   <div class="container">
     <div class="row g-5 align-items-center">
-  
 
-    <!-- ABOUT RELIEF -->
-    <div class="row mt-5">
-      <div class="col-lg-12">
-        <span class="section-kicker">About This Initiative</span>
 
-        <h2 class="section-title mt-2 mb-4">
-          Helping People in Times of Crisis
-        </h2>
+      <!-- ABOUT RELIEF -->
+      <div class="row mt-5">
+        <div class="col-lg-12">
+          <span class="section-kicker">About This Initiative</span>
 
-        <p class="relief-description">
-          The Sundarbans region is one of the most disaster-prone areas of
-          Bangladesh. Every year, communities living in and around the
-          world's largest mangrove forest face the threat of cyclones, tidal
-          surges, river erosion, floods and heavy rainfall. Many families
-          depend on fishing, farming and forest resources for their
-          livelihoods, making them especially vulnerable when natural
-          disasters strike.
-        </p>
+          <h2 class="section-title mt-2 mb-4">
+            Helping People in Times of Crisis
+          </h2>
 
-        <p class="relief-description">
-          During cyclones and severe weather conditions, homes can be
-          damaged, livelihoods disrupted and families displaced. Salinity
-          intrusion and rising water levels also create long-term challenges
-          for access to safe drinking water, agriculture and daily life.
-          Through timely emergency assistance, food distribution, shelter
-          support and rehabilitation initiatives, we aim to stand beside
-          vulnerable communities of the Sundarbans and help them recover
-          with dignity.
-        </p>
+          <p class="relief-description">
+            The Sundarbans region is one of the most disaster-prone areas of
+            Bangladesh. Every year, communities living in and around the
+            world's largest mangrove forest face the threat of cyclones, tidal
+            surges, river erosion, floods and heavy rainfall. Many families
+            depend on fishing, farming and forest resources for their
+            livelihoods, making them especially vulnerable when natural
+            disasters strike.
+          </p>
 
-        <p class="relief-description">
-          Ummah Foundation aims to stand beside people affected by disasters
-          through emergency assistance, humanitarian relief and
-          rehabilitation initiatives. Our goal is to help affected families
-          recover, rebuild their lives and regain hope for a better future.
-        </p>
-      </div>
-    </div>
+          <p class="relief-description">
+            During cyclones and severe weather conditions, homes can be
+            damaged, livelihoods disrupted and families displaced. Salinity
+            intrusion and rising water levels also create long-term challenges
+            for access to safe drinking water, agriculture and daily life.
+            Through timely emergency assistance, food distribution, shelter
+            support and rehabilitation initiatives, we aim to stand beside
+            vulnerable communities of the Sundarbans and help them recover
+            with dignity.
+          </p>
 
-    <!-- EXPENSE CATEGORIES -->
-    <div class="mt-5">
-      <div class="text-center mb-4">
-        <span class="section-kicker">Fund Utilization</span>
-        <h2 class="section-title mt-2">Expense Categories</h2>
-        <p class="text-secondary">
-          Your contributions can support the following relief activities.
-        </p>
-      </div>
-
-      <div class="row g-3">
-        <div class="col-lg-3 col-md-6">
-          <div class="expense-card">
-            <div class="expense-icon">
-              <i class="bi bi-box-seam"></i>
-            </div>
-            <h6>Relief Distribution during Disasters</h6>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-          <div class="expense-card">
-            <div class="expense-icon">
-              <i class="bi bi-life-preserver"></i>
-            </div>
-            <h6>Rescue Operations</h6>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-          <div class="expense-card">
-            <div class="expense-icon">
-              <i class="bi bi-house-heart"></i>
-            </div>
-            <h6>Rehabilitation Programs</h6>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6">
-          <div class="expense-card">
-            <div class="expense-icon">
-              <i class="bi bi-building-check"></i>
-            </div>
-            <h6>Administrative Expenses</h6>
-          </div>
+          <p class="relief-description">
+            Ummah Foundation aims to stand beside people affected by disasters
+            through emergency assistance, humanitarian relief and
+            rehabilitation initiatives. Our goal is to help affected families
+            recover, rebuild their lives and regain hope for a better future.
+          </p>
         </div>
       </div>
+
+      <!-- EXPENSE CATEGORIES -->
+      <div class="mt-5">
+        <div class="text-center mb-4">
+          <span class="section-kicker">Fund Utilization</span>
+          <h2 class="section-title mt-2">Expense Categories</h2>
+          <p class="text-secondary">
+            Your contributions can support the following relief activities.
+          </p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-3 col-md-6">
+            <div class="expense-card">
+              <div class="expense-icon">
+                <i class="bi bi-box-seam"></i>
+              </div>
+              <h6>Relief Distribution during Disasters</h6>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="expense-card">
+              <div class="expense-icon">
+                <i class="bi bi-life-preserver"></i>
+              </div>
+              <h6>Rescue Operations</h6>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="expense-card">
+              <div class="expense-icon">
+                <i class="bi bi-house-heart"></i>
+              </div>
+              <h6>Rehabilitation Programs</h6>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="expense-card">
+              <div class="expense-icon">
+                <i class="bi bi-building-check"></i>
+              </div>
+              <h6>Administrative Expenses</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="relief-cta text-center">
+        <i class="bi bi-heart-pulse fs-1 mb-3"></i>
+
+        <h3>Lend a Helping Hand to Those in Hardship</h3>
+
+        <p class="mx-auto mt-3" style="max-width: 750px">
+          Whether it is floods, cyclones or fires, we aim to stand beside
+          helpless people during difficult times. Join us in this humanitarian
+          journey and help bring hope to families in need.
+        </p>
+
+        <a href="#donation-form" class="btn btn-light fw-bold px-4 py-3 mt-2">
+          Donate Now
+          <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
     </div>
-
-    <!-- CTA -->
-    <div class="relief-cta text-center">
-      <i class="bi bi-heart-pulse fs-1 mb-3"></i>
-
-      <h3>Lend a Helping Hand to Those in Hardship</h3>
-
-      <p class="mx-auto mt-3" style="max-width: 750px">
-        Whether it is floods, cyclones or fires, we aim to stand beside
-        helpless people during difficult times. Join us in this humanitarian
-        journey and help bring hope to families in need.
-      </p>
-
-      <a href="#donation-form" class="btn btn-light fw-bold px-4 py-3 mt-2">
-        Donate for Emergency Relief
-        <i class="bi bi-arrow-right ms-2"></i>
-      </a>
-    </div>
-  </div>
 </section>
 
 
