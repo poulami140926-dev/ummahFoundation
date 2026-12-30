@@ -50,6 +50,18 @@ $donorEmail = trim($_POST["email"] ?? "");
 $donorAddress = trim($_POST["address"] ?? "");
 $donorType = trim($_POST["donor_type"] ?? "");
 $amountInput = trim((string) ($_POST["amount"] ?? ""));
+ $idNoInput = trim($_POST["id_no"] ?? "");
+ $idNo = null;
+ if ($idNoInput !== "") {
+     $normalizedIdNo = strtoupper(preg_replace('/[\s-]+/', '', $idNoInput));
+     if (
+         !preg_match('/^[0-9]{12}$/', $normalizedIdNo) &&
+         !preg_match('/^[A-Z]{5}[0-9]{4}[A-Z]$/', $normalizedIdNo)
+     ) {
+         $failDonation("Please enter a valid 12-digit Aadhaar number or PAN number.");
+     }
+     $idNo = $normalizedIdNo;
+ }
 
 if (
     !preg_match('/^[6-9][0-9]{9}$/', $phone) ||
@@ -180,6 +192,7 @@ try {
             donor_name,
             donor_phone,
             donor_email,
+            donor_id_no,
             donor_address,
             donor_type,
             organization_name,
@@ -190,7 +203,7 @@ try {
             payment_status,
             created_at
         ) VALUES (
-            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', NOW()
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', NOW()
         )
     ");
     $insert->execute([
@@ -198,6 +211,7 @@ try {
         $donorName,
         $phone,
         $donorEmail,
+        $idNo,
         $volunteer["address"] ?: $donorAddress,
         $donorType,
         $organizationName,

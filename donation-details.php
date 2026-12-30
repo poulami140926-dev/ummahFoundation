@@ -204,6 +204,19 @@ if (empty($_SESSION["donation_csrf_token"])) {
                 required />
             </div>
 
+            <!-- OPTIONAL ID NUMBER -->
+            <div class="mb-3">
+              <label class="form-label">Aadhaar / PAN Number <span class="text-secondary">(Optional)</span></label>
+              <input
+                type="text"
+                class="form-control"
+                name="id_no"
+                id="donorIdNumber"
+                autocomplete="off"
+                maxlength="20"
+                placeholder="Enter Aadhaar or PAN number" />
+            </div>
+
             <!-- ADDRESS -->
             <div class="mb-3" id="donorAddressField" style="display: none;">
               <label class="form-label">Address *</label>

@@ -20,6 +20,18 @@ if (
 $donation = $_SESSION["donation_data"];
 
 $transactionId = trim($_POST["transaction_id"] ?? "");
+ $idNoInput = trim($_POST["id_no"] ?? "");
+ $idNo = null;
+ if ($idNoInput !== "") {
+    $normalizedIdNo = strtoupper(preg_replace('/[\s-]+/', '', $idNoInput));
+    if (
+        !preg_match('/^[0-9]{12}$/', $normalizedIdNo) &&
+        !preg_match('/^[A-Z]{5}[0-9]{4}[A-Z]$/', $normalizedIdNo)
+    ) {
+        die("Please enter a valid 12-digit Aadhaar number or PAN number.");
+    }
+    $idNo = $normalizedIdNo;
+ }
 
 if ($transactionId === "") {
     die("UTR / Transaction number is required.");
@@ -72,6 +84,7 @@ try {
             donor_name,
             donor_phone,
             donor_email,
+            donor_id_no,
             donor_address,
             donor_type,
             organization_name,
@@ -82,7 +95,7 @@ try {
             payment_status,
             created_at
         ) VALUES (
-            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', NOW()
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', NOW()
         )
     ");
 
@@ -91,6 +104,7 @@ try {
         $donation["name"],
         $donation["phone"],
         $donation["email"] ?? null,
+        $idNo,
         $donation["address"] ?? null,
         $donation["donor_type"],
         $donation["organization_name"] ?? null,

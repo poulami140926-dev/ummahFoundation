@@ -326,6 +326,12 @@ function donationEscape($value)
                                             <small class="text-muted">
                                                 <?= donationEscape($donation['donor_phone']) ?>
                                             </small>
+
+                                            <?php if (!empty(trim((string) ($donation['donor_id_no'] ?? '')))): ?>
+                                                <small class="d-block text-muted">
+                                                    ID: <?= donationEscape($donation['donor_id_no']) ?>
+                                                </small>
+                                            <?php endif; ?>
                                         </td>
 
                                         <!-- VOLUNTEER -->
@@ -515,6 +521,13 @@ function donationEscape($value)
                                                             <small>Email</small>
                                                             <strong>
                                                                 <?= donationEscape($donation['donor_email']) ?>
+                                                            </strong>
+                                                        </div>
+
+                                                        <div class="detail-item">
+                                                            <small>Aadhaar / PAN Number</small>
+                                                            <strong>
+                                                                <?= donationEscape($donation['donor_id_no'] ?? 'Not provided') ?>
                                                             </strong>
                                                         </div>
 
